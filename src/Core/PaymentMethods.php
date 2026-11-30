@@ -733,7 +733,7 @@ class PaymentMethods {
 			]
 		);
 
-		foreach ( $query->posts as $config_id ) {
+		foreach ( $query->posts ?? [] as $config_id ) {
 			if ( $config_id instanceof WP_Post ) {
 				$config_id = $config_id->ID;
 			}

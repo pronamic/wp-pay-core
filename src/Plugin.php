@@ -696,7 +696,7 @@ class Plugin {
 
 		$options = [ __( '— Select Configuration —', 'pronamic_ideal' ) ];
 
-		foreach ( $query->posts as $post ) {
+		foreach ( $query->posts ?? [] as $post ) {
 			if ( ! \is_object( $post ) ) {
 				continue;
 			}

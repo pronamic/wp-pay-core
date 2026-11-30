@@ -144,9 +144,7 @@ class PagesController {
 			return;
 		}
 
-		if ( ! \check_admin_referer( 'pronamic_pay_settings', 'pronamic_pay_nonce' ) ) {
-			return;
-		}
+		\check_admin_referer( 'pronamic_pay_settings', 'pronamic_pay_nonce' );
 
 		$pages = $this->get_pages();
 

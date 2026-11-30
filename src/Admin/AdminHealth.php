@@ -132,7 +132,7 @@ class AdminHealth {
 
 		$query = new \WP_Query( $args );
 
-		foreach ( $query->posts as $post ) {
+		foreach ( $query->posts ?? [] as $post ) {
 			if ( ! \is_object( $post ) ) {
 				continue;
 			}

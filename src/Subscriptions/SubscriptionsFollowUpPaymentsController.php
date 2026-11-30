@@ -56,7 +56,7 @@ class SubscriptionsFollowUpPaymentsController {
 
 				WP_CLI\Utils\format_items(
 					'table',
-					$query->posts,
+					$query->posts ?? [],
 					[
 						'ID',
 						'post_title',
@@ -187,7 +187,7 @@ class SubscriptionsFollowUpPaymentsController {
 		);
 
 		$posts = \array_filter(
-			$query->posts,
+			$query->posts ?? [],
 			fn( $post ) => $post instanceof WP_Post
 		);
 

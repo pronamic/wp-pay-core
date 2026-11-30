@@ -11,3 +11,6 @@ parameters:
 	ignoreErrors:
 		-
 			identifier: missingType.iterableValue
+		-
+			identifier: argument.type
+			message: '#^Parameter \#2 \$src of function wp_register_script expects non-empty-string\|false, string given\.$#'

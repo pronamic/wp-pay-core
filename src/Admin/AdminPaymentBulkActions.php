@@ -163,9 +163,7 @@ class AdminPaymentBulkActions {
 			return;
 		}
 
-		if ( ! \check_admin_referer( 'pronamic_pay_bulk_check_status' ) ) {
-			return;
-		}
+		\check_admin_referer( 'pronamic_pay_bulk_check_status' );
 
 		// Status updated.
 		$updated = filter_input( INPUT_GET, 'status_updated', FILTER_VALIDATE_INT );
@@ -215,7 +213,7 @@ class AdminPaymentBulkActions {
 				]
 			);
 
-			$titles = wp_list_pluck( $query->posts, 'post_title' );
+			$titles = wp_list_pluck( $query->posts ?? [], 'post_title' );
 
 			$message = sprintf(
 				/* translators: %s: gateways lists */
