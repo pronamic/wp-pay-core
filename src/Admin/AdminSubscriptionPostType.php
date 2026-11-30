@@ -485,11 +485,11 @@ class AdminSubscriptionPostType {
 
 				break;
 			case 'pronamic_subscription_amount':
-				echo esc_html( null === $phase ? '—' : $phase->get_amount()->format_i18n() );
+				echo esc_html( $phase?->get_amount()->format_i18n() ?? '—' );
 
 				break;
 			case 'pronamic_subscription_recurring':
-				$total_periods = ( null === $phase ? null : $phase->get_total_periods() );
+				$total_periods = ( $phase?->get_total_periods() );
 
 				if ( null === $phase || 1 === $total_periods ) :
 					// No recurrence.
@@ -851,7 +851,7 @@ class AdminSubscriptionPostType {
 				$note = \sprintf(
 					/* translators: %1: old formatted date, %2: new formatted date */
 					\__( 'Next payment date updated from %1$s to %2$s.', 'pronamic_ideal' ),
-					null === $next_payment_date ? '' : $next_payment_date->format_i18n( \__( 'D j M Y', 'pronamic_ideal' ) ),
+					$next_payment_date?->format_i18n( \__( 'D j M Y', 'pronamic_ideal' ) ) ?? '',
 					$updated_date->format_i18n( \__( 'D j M Y', 'pronamic_ideal' ) )
 				);
 

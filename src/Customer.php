@@ -343,9 +343,9 @@ class Customer implements \Stringable {
 	 */
 	public function get_json() {
 		$data = [
-			'name'         => ( null === $this->name ) ? null : $this->name->get_json(),
+			'name'         => $this->name?->get_json(),
 			'gender'       => $this->get_gender(),
-			'birth_date'   => ( null === $this->birth_date ) ? null : $this->birth_date->format( DATE_RFC3339 ),
+			'birth_date'   => $this->birth_date?->format( DATE_RFC3339 ),
 			'email'        => $this->get_email(),
 			'phone'        => $this->get_phone(),
 			'ip_address'   => $this->get_ip_address(),
@@ -354,7 +354,7 @@ class Customer implements \Stringable {
 			'locale'       => $this->get_locale(),
 			'user_id'      => $this->get_user_id(),
 			'company_name' => $this->get_company_name(),
-			'vat_number'   => ( null === $this->vat_number ) ? null : $this->vat_number->get_json(),
+			'vat_number'   => $this->vat_number?->get_json(),
 		];
 
 		$data = array_filter( $data );
@@ -418,7 +418,7 @@ class Customer implements \Stringable {
 			$this->get_email(),
 			$this->get_phone(),
 			$this->get_gender(),
-			( null === $this->birth_date ) ? null : $this->birth_date->format( DATE_RFC3339 ),
+			$this->birth_date?->format( DATE_RFC3339 ),
 			$this->get_user_agent(),
 			$this->get_ip_address(),
 			$this->get_language(),

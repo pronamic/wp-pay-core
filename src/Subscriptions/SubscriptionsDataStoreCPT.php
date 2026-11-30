@@ -363,9 +363,7 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 			// Phase.
 			$start_date = $this->get_meta_date( $id, 'start_date' );
 
-			if ( null === $start_date ) {
-				$start_date = clone $subscription->get_date();
-			}
+			$start_date ??= clone $subscription->get_date();
 
 			$interval_spec = 'P' . $this->get_meta_int( $id, 'interval' ) . $this->get_meta_string( $id, 'interval_period' );
 
@@ -507,7 +505,7 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 		$this->update_meta( $id, 'config_id', $subscription->config_id );
 		$this->update_meta( $id, 'source', $subscription->source );
 		$this->update_meta( $id, 'source_id', $subscription->source_id );
-		$this->update_meta( $id, 'email', ( null === $customer ? null : $customer->get_email() ) );
+		$this->update_meta( $id, 'email', ( $customer?->get_email() ) );
 		$this->update_meta( $id, 'end_date', $subscription->get_end_date() );
 		$this->update_meta( $id, 'next_payment', $subscription->get_next_payment_date() );
 		$this->update_meta( $id, 'version', $subscription->get_version() );

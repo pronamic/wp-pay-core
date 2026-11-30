@@ -144,9 +144,7 @@ function get_pronamic_payment_by_transaction_id( $transaction_id ) {
  * @return Payment[]
  */
 function get_pronamic_payments_by_user_id( $user_id = null ) {
-	if ( null === $user_id ) {
-		$user_id = \get_current_user_id();
-	}
+	$user_id ??= \get_current_user_id();
 
 	return get_pronamic_payments_by_meta( null, null, [ 'author' => $user_id ] );
 }
@@ -272,9 +270,7 @@ function get_pronamic_subscriptions_by_meta( $meta_key, $meta_value, $args = [] 
  * @return Subscription[]
  */
 function get_pronamic_subscriptions_by_user_id( $user_id = null ) {
-	if ( null === $user_id ) {
-		$user_id = \get_current_user_id();
-	}
+	$user_id ??= \get_current_user_id();
 
 	return get_pronamic_subscriptions_by_meta( null, null, [ 'author' => $user_id ] );
 }

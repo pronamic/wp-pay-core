@@ -704,9 +704,7 @@ class Payment extends PaymentInfo {
 	 * @return void
 	 */
 	public function add_period( SubscriptionPeriod $period ) {
-		if ( null === $this->periods ) {
-			$this->periods = [];
-		}
+		$this->periods ??= [];
 
 		$this->add_subscription( $period->get_phase()->get_subscription() );
 
@@ -745,9 +743,7 @@ class Payment extends PaymentInfo {
 			throw new InvalidArgumentException( 'JSON value must be an object.' );
 		}
 
-		if ( null === $payment ) {
-			$payment = new self();
-		}
+		$payment ??= new self();
 
 		PaymentInfoHelper::from_json( $json, $payment );
 

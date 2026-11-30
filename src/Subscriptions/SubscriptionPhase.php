@@ -554,7 +554,7 @@ class SubscriptionPhase implements \JsonSerializable {
 			],
 			'sequence_number'   => $this->get_sequence_number(),
 			'start_date'        => $this->start_date->format( \DATE_ATOM ),
-			'end_date'          => ( null === $this->end_date ) ? null : $this->end_date->format( \DATE_ATOM ),
+			'end_date'          => $this->end_date?->format( \DATE_ATOM ),
 			'interval'          => $this->interval->get_specification(),
 			'amount'            => $this->amount->jsonSerialize(),
 			// Numbers.
@@ -562,7 +562,7 @@ class SubscriptionPhase implements \JsonSerializable {
 			'periods_created'   => $this->get_periods_created(),
 			'periods_remaining' => $this->get_periods_remaining(),
 			// Other.
-			'canceled_at'       => ( null === $this->canceled_at ) ? null : $this->canceled_at->format( \DATE_ATOM ),
+			'canceled_at'       => $this->canceled_at?->format( \DATE_ATOM ),
 			'alignment_rate'    => $this->alignment_rate,
 			// Flags.
 			'is_alignment'      => $this->is_alignment(),

@@ -108,9 +108,7 @@ class LegacyPaymentsDataStoreCPT extends AbstractDataStoreCPT {
 		// Build customer from legacy meta data.
 		$customer = $payment->get_customer();
 
-		if ( null === $customer ) {
-			$customer = new Customer();
-		}
+		$customer ??= new Customer();
 
 		$payment->set_customer( $customer );
 

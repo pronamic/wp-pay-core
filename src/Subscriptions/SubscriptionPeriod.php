@@ -263,9 +263,7 @@ class SubscriptionPeriod {
 		$start = $this->get_start_date();
 		$end   = $this->get_end_date();
 
-		if ( null === $format ) {
-			$format = __( 'D j M Y', 'pronamic_ideal' );
-		}
+		$format ??= __( 'D j M Y', 'pronamic_ideal' );
 
 		$format_start = $format;
 		$format_end   = $format;

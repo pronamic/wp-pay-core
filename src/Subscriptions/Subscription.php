@@ -566,9 +566,7 @@ class Subscription extends PaymentInfo implements \JsonSerializable {
 			throw new \InvalidArgumentException( 'JSON value must be an object.' );
 		}
 
-		if ( null === $subscription ) {
-			$subscription = new self();
-		}
+		$subscription ??= new self();
 
 		PaymentInfoHelper::from_json( $json, $subscription );
 
@@ -617,7 +615,7 @@ class Subscription extends PaymentInfo implements \JsonSerializable {
 
 		$properties['activated_at'] = $this->get_activated_at()->format( \DATE_ATOM );
 
-		$properties['next_payment_date'] = ( null === $this->next_payment_date ) ? null : $this->next_payment_date->format( \DATE_ATOM );
+		$properties['next_payment_date'] = $this->next_payment_date?->format( \DATE_ATOM );
 
 		$object = (object) $properties;
 
@@ -682,9 +680,7 @@ class Subscription extends PaymentInfo implements \JsonSerializable {
 	public function add_phase( SubscriptionPhase $phase ) {
 		$this->phases[] = $phase;
 
-		if ( null === $this->next_payment_date ) {
-			$this->next_payment_date = $phase->get_start_date();
-		}
+		$this->next_payment_date ??= $phase->get_start_date();
 
 		$phase->set_sequence_number( \count( $this->phases ) );
 	}

@@ -115,9 +115,7 @@ class AlignmentRule {
 	 * @throws \Exception Throws exception on date error.
 	 */
 	public function get_date( ?DateTimeImmutable $date = null ) {
-		if ( null === $date ) {
-			$date = new DateTimeImmutable();
-		}
+		$date ??= new DateTimeImmutable();
 
 		return $this->apply_properties( $date );
 	}

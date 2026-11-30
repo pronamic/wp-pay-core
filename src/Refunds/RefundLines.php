@@ -116,15 +116,11 @@ class RefundLines implements Countable, IteratorAggregate, JsonSerializable, \St
 			}
 
 			// Currency.
-			if ( null === $currency ) {
-				$currency = $line_total->get_currency();
-			}
+			$currency ??= $line_total->get_currency();
 		}
 
 		// Currency.
-		if ( null === $currency ) {
-			$currency = 'EUR';
-		}
+		$currency ??= 'EUR';
 
 		// Return payment lines amount.
 		return new TaxedMoney(

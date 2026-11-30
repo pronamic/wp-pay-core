@@ -76,9 +76,7 @@ trait TimestampsTrait {
 	 * @return void
 	 */
 	public function touch() {
-		if ( null === $this->created_at ) {
-			$this->created_at = new \DateTime();
-		}
+		$this->created_at ??= new \DateTime();
 
 		$this->updated_at = new \DateTime();
 	}

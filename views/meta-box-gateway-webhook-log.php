@@ -52,7 +52,7 @@ try {
 
 $payment = $webhook_log_request_info->get_payment();
 
-$payment_id = ( null === $payment ) ? null : $payment->get_id();
+$payment_id = $payment?->get_id();
 
 if ( null !== $payment_id ) {
 	echo wp_kses(

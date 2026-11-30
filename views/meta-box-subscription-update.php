@@ -141,7 +141,7 @@ $post_author = empty( $post->post_author ) ? '-' : $post->post_author;
 					<?php echo esc_html( __( 'Next payment:', 'pronamic_ideal' ) ); ?>
 				</span>
 
-				<span id="pronamic-pay-next-payment-date-display"><?php echo esc_html( null === $next_payment_date ? '—' : $next_payment_date->format_i18n( \__( 'D j M Y', 'pronamic_ideal' ) ) ); ?></span>
+				<span id="pronamic-pay-next-payment-date-display"><?php echo esc_html( $next_payment_date?->format_i18n( \__( 'D j M Y', 'pronamic_ideal' ) ) ?? '—' ); ?></span>
 
 				<?php if ( 'woocommerce' !== $subscription->get_source() ) : ?>
 
@@ -153,7 +153,7 @@ $post_author = empty( $post->post_author ) ? '-' : $post->post_author;
 				<?php endif; ?>
 
 				<div id="pronamic-pay-next-payment-date-input" class="hide-if-js">
-					<input type="hidden" name="hidden_pronamic_pay_next_payment_date" id="hidden_pronamic_pay_next_payment_date" value="<?php echo \esc_attr( null === $next_payment_date ? '' : $next_payment_date->format( 'Y-m-d' ) ); ?>" />
+					<input type="hidden" name="hidden_pronamic_pay_next_payment_date" id="hidden_pronamic_pay_next_payment_date" value="<?php echo \esc_attr( $next_payment_date?->format( 'Y-m-d' ) ?? '' ); ?>" />
 					<label for="pronamic-pay-next-payment-date" class="screen-reader-text"><?php esc_html_e( 'Set date', 'pronamic_ideal' ); ?></label>
 
 					<?php
@@ -164,7 +164,7 @@ $post_author = empty( $post->post_author ) ? '-' : $post->post_author;
 							'id'       => 'pronamic-pay-next-payment-date',
 							'name'     => 'pronamic_subscription_next_payment_date',
 							'type'     => 'date',
-							'value'    => null === $next_payment_date ? '' : $next_payment_date->format( 'Y-m-d' ),
+							'value'    => $next_payment_date?->format( 'Y-m-d' ) ?? '',
 							'data-min' => ( new DateTimeImmutable( 'tomorrow' ) )->format( 'Y-m-d' ),
 						]
 					);

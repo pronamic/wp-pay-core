@@ -238,9 +238,7 @@ class BankAccountDetails implements \Stringable {
 			throw new \InvalidArgumentException( 'JSON value must be an object.' );
 		}
 
-		if ( null === $bank_account_details ) {
-			$bank_account_details = new self();
-		}
+		$bank_account_details ??= new self();
 
 		if ( isset( $json->name ) ) {
 			$bank_account_details->set_name( $json->name );

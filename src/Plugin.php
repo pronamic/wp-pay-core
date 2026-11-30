@@ -82,9 +82,7 @@ class Plugin {
 	 * @return Plugin
 	 */
 	public static function instance( $args = [] ) {
-		if ( is_null( self::$instance ) ) {
-			self::$instance = new self( $args );
-		}
+		self::$instance ??= new self( $args );
 
 		return self::$instance;
 	}
@@ -764,9 +762,7 @@ class Plugin {
 	 */
 	public static function complement_payment( Payment $payment ) {
 		// Key.
-		if ( null === $payment->key ) {
-			$payment->key = uniqid( 'pay_' );
-		}
+		$payment->key ??= uniqid( 'pay_' );
 
 		$origin_id = $payment->get_origin_id();
 
@@ -870,9 +866,7 @@ class Plugin {
 		if ( null !== $consumer_bank_details_name || null !== $consumer_bank_details_iban ) {
 			$consumer_bank_details = $payment->get_consumer_bank_details();
 
-			if ( null === $consumer_bank_details ) {
-				$consumer_bank_details = new BankAccountDetails();
-			}
+			$consumer_bank_details ??= new BankAccountDetails();
 
 			if ( null === $consumer_bank_details->get_name() ) {
 				$consumer_bank_details->set_name( $consumer_bank_details_name );
@@ -965,9 +959,7 @@ class Plugin {
 		// Set default or filtered config ID.
 		$config_id = $payment->get_config_id();
 
-		if ( null === $config_id ) {
-			$config_id = self::get_default_config_id();
-		}
+		$config_id ??= self::get_default_config_id();
 
 		/**
 		 * Filters the payment gateway configuration ID.

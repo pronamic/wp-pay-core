@@ -97,7 +97,7 @@ if ( empty( $subscriptions ) ) : ?>
 				<td>
 					<?php
 
-					$total_periods = ( null === $phase ) ? null : $phase->get_total_periods();
+					$total_periods = $phase?->get_total_periods();
 
 					if ( null === $phase || 1 === $total_periods ) {
 						// No recurrence.

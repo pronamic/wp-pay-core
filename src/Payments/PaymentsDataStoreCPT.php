@@ -495,7 +495,7 @@ class PaymentsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 		$this->update_meta( $id, 'config_id', $payment->config_id );
 		$this->update_meta( $id, 'source', $payment->source );
 		$this->update_meta( $id, 'source_id', $payment->source_id );
-		$this->update_meta( $id, 'email', ( null === $customer ? null : $customer->get_email() ) );
+		$this->update_meta( $id, 'email', ( $customer?->get_email() ) );
 		$this->update_meta( $id, 'purchase_id', $payment->get_meta( 'purchase_id' ) );
 		$this->update_meta( $id, 'transaction_id', $payment->get_transaction_id() );
 		$this->update_meta( $id, 'version', $payment->get_version() );

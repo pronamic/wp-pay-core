@@ -302,9 +302,7 @@ class Address implements \Stringable {
 	 * @return void
 	 */
 	public function set_house_number_base( $house_number_base ) {
-		if ( null === $this->house_number ) {
-			$this->house_number = new HouseNumber();
-		}
+		$this->house_number ??= new HouseNumber();
 
 		$this->house_number->set_base( $house_number_base );
 	}
@@ -329,9 +327,7 @@ class Address implements \Stringable {
 	 * @return void
 	 */
 	public function set_house_number_addition( $house_number_addition ) {
-		if ( null === $this->house_number ) {
-			$this->house_number = new HouseNumber();
-		}
+		$this->house_number ??= new HouseNumber();
 
 		$this->house_number->set_addition( $house_number_addition );
 	}
@@ -438,9 +434,7 @@ class Address implements \Stringable {
 	 * @return void
 	 */
 	public function set_country_code( $country_code ) {
-		if ( null === $this->country ) {
-			$this->country = new Country();
-		}
+		$this->country ??= new Country();
 
 		$this->country->set_code( $country_code );
 	}
@@ -465,9 +459,7 @@ class Address implements \Stringable {
 	 * @return void
 	 */
 	public function set_country_name( $country_name ) {
-		if ( null === $this->country ) {
-			$this->country = new Country();
-		}
+		$this->country ??= new Country();
 
 		$this->country->set_name( $country_name );
 	}
@@ -498,18 +490,18 @@ class Address implements \Stringable {
 	 */
 	public function get_json() {
 		$data = [
-			'name'         => ( null === $this->name ) ? null : $this->name->get_json(),
+			'name'         => $this->name?->get_json(),
 			'email'        => $this->get_email(),
 			'company_name' => $this->get_company_name(),
 			'coc_number'   => $this->get_coc_number(),
 			'line_1'       => $this->get_line_1(),
 			'line_2'       => $this->get_line_2(),
 			'street_name'  => $this->get_street_name(),
-			'house_number' => ( null === $this->house_number ) ? null : $this->house_number->get_json(),
+			'house_number' => $this->house_number?->get_json(),
 			'postal_code'  => $this->get_postal_code(),
 			'city'         => $this->get_city(),
-			'region'       => ( null === $this->region ) ? null : $this->region->get_json(),
-			'country'      => ( null === $this->country ) ? null : $this->country->get_json(),
+			'region'       => $this->region?->get_json(),
+			'country'      => $this->country?->get_json(),
 			'phone'        => $this->get_phone(),
 		];
 

@@ -30,14 +30,10 @@ class SubscriptionHelper {
 	 */
 	public static function complement_subscription( Subscription $subscription ) {
 		// Key.
-		if ( null === $subscription->key ) {
-			$subscription->key = uniqid( 'subscr_' );
-		}
+		$subscription->key ??= uniqid( 'subscr_' );
 
 		// Status.
-		if ( null === $subscription->status ) {
-			$subscription->status = PaymentStatus::OPEN;
-		}
+		$subscription->status ??= PaymentStatus::OPEN;
 	}
 
 	/**
@@ -49,24 +45,18 @@ class SubscriptionHelper {
 	 */
 	public static function complement_subscription_by_payment( Subscription $subscription, Payment $payment ) {
 		// Gateway configuration ID.
-		if ( null === $subscription->config_id ) {
-			$subscription->config_id = $payment->config_id;
-		}
+		$subscription->config_id ??= $payment->config_id;
 
 		// Title.
-		if ( null === $subscription->title ) {
-			$subscription->title = sprintf(
+		$subscription->title ??= sprintf(
 				/* translators: %s: payment title */
-				__( 'Subscription for %s', 'pronamic_ideal' ),
-				$payment->title
-			);
-		}
+			__( 'Subscription for %s', 'pronamic_ideal' ),
+			$payment->title
+		);
 
 		$customer = $subscription->get_customer();
 
-		if ( null === $customer ) {
-			$customer = new Customer();
-		}
+		$customer ??= new Customer();
 
 		// Customer.
 		$payment_customer = $payment->get_customer();
