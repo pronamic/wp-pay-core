@@ -6,6 +6,29 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.36.0] - 2026-11-30
+
+### Changed
+
+- Raised the minimum required PHP version to 8.3. The `Requires PHP` plugin header is updated from `8.0` to `8.3` and the Composer requirement from `>=8.2` to `>=8.3`.
+- `Plugin::start_payment()` now catches `Throwable` instead of `Exception`, so PHP errors thrown by a gateway while starting a payment are handled the same way as exceptions. ([#269](https://github.com/pronamic/wp-pay-core/pull/269))
+- Applied the Rector PHP 8.3 set: null checks are replaced with the null coalescing assignment operator (`??=`) and null ternaries with the nullsafe operator (`?->`).
+- The `composer build` script now uses a two-stage rsync based on `.distignore`, a production Composer install and `wp dist-archive`. ([#273](https://github.com/pronamic/wp-pay-core/pull/273))
+- Tests now run on PHPUnit 10.5 with WordPress 7.1, on PHP 8.3 and 8.5. ([#271](https://github.com/pronamic/wp-pay-core/pull/271))
+
+### Removed
+
+- Removed the `pronamic/pronamic-cli` development dependency, `.pronamic-build-ignore` and the `composer release` script. ([#273](https://github.com/pronamic/wp-pay-core/pull/273))
+
+### Fixed
+
+- Fixed duplicate HTML `id` attributes on the customer fields in the gateway test meta box. ([#270](https://github.com/pronamic/wp-pay-core/pull/270))
+- Fixed PHPStan errors with the WordPress 7.1 stubs, including a fallback to an empty array where `WP_Query::$posts` can be `null`. ([#272](https://github.com/pronamic/wp-pay-core/pull/272))
+
+Full set of changes: [`4.35.0...4.36.0`][4.36.0]
+
+[4.36.0]: https://github.com/pronamic/wp-pay-core/compare/v4.35.0...v4.36.0
+
 ## [4.35.0] - 2026-09-28
 
 ### Changed
@@ -1378,7 +1401,7 @@ Full set of changes: [`4.5.0...4.6.0`][4.6.0]
 ## 1.0.0
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.35.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.36.0...HEAD
 [4.5.0]: https://github.com/pronamic/wp-pay-core/compare/4.4.1...4.5.0
 [4.4.1]: https://github.com/pronamic/wp-pay-core/compare/4.4.0...4.4.1
 [4.4.0]: https://github.com/pronamic/wp-pay-core/compare/4.3.1...4.4.0
