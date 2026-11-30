@@ -105,7 +105,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$this->payment_methods` |  | 
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 622](../src/Plugin.php#L622-L630)
+Source: [src/Plugin.php](../src/Plugin.php), [line 620](../src/Plugin.php#L620-L628)
 
 ### `pronamic_pay_install`
 
@@ -155,7 +155,7 @@ Argument | Type | Description
 `$previous_status` | `null\|string` | Previous [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 `$updated_status` | `null\|string` | Updated [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 
-Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 561](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L561-L573)
+Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 559](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L559-L571)
 
 ### `pronamic_subscription_status_update_{$source}`
 
@@ -172,7 +172,7 @@ Argument | Type | Description
 `$previous_status` | `null\|string` | Previous [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 `$updated_status` | `null\|string` | Updated [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 
-Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 575](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L575-L585)
+Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 573](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L573-L583)
 
 ### `pronamic_subscription_status_update`
 
@@ -187,7 +187,7 @@ Argument | Type | Description
 `$previous_status` | `null\|string` | Previous [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 `$updated_status` | `null\|string` | Updated [subscription status](https://github.com/pronamic/wp-pronamic-pay/wiki#subscription-status).
 
-Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 587](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L587-L595)
+Source: [src/Subscriptions/SubscriptionsDataStoreCPT.php](../src/Subscriptions/SubscriptionsDataStoreCPT.php), [line 585](../src/Subscriptions/SubscriptionsDataStoreCPT.php#L585-L593)
 
 ### `pronamic_subscription_renewal_notice_{$source}`
 
@@ -353,7 +353,7 @@ Argument | Type | Description
 `$should_redirect` | `bool` | Flag to indicate if redirect is allowed on handling payment return.
 `$payment` | `\Pronamic\WordPress\Pay\Payments\Payment` | Payment.
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 445](../src/Plugin.php#L445-L451)
+Source: [src/Plugin.php](../src/Plugin.php), [line 443](../src/Plugin.php#L443-L449)
 
 ### `pronamic_pay_gateways`
 
@@ -365,7 +365,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$gateways` | `\Pronamic\WordPress\Pay\AbstractGatewayIntegration[]` | Gateway integrations.
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 578](../src/Plugin.php#L578-L583)
+Source: [src/Plugin.php](../src/Plugin.php), [line 576](../src/Plugin.php#L576-L581)
 
 ### `pronamic_pay_plugin_integrations`
 
@@ -377,7 +377,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$plugin_integrations` | `\Pronamic\WordPress\Pay\AbstractPluginIntegration[]` | Plugin integrations.
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 593](../src/Plugin.php#L593-L598)
+Source: [src/Plugin.php](../src/Plugin.php), [line 591](../src/Plugin.php#L591-L596)
 
 ### `pronamic_payment_gateway_configuration_id`
 
@@ -390,7 +390,7 @@ Argument | Type | Description
 `$config_id` | `null\|int` | Gateway configuration ID.
 `$payment` | `\Pronamic\WordPress\Pay\Payments\Payment` | Payment.
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 972](../src/Plugin.php#L972-L978)
+Source: [src/Plugin.php](../src/Plugin.php), [line 964](../src/Plugin.php#L964-L970)
 
 ### `pronamic_payment_redirect_url_{$source}`
 
@@ -403,7 +403,7 @@ Argument | Type | Description
 `$url` | `string` | Redirect URL.
 `$payment` | `\Pronamic\WordPress\Pay\Payments\Payment` | Payment.
 
-Source: [src/Plugin.php](../src/Plugin.php), [line 1173](../src/Plugin.php#L1173-L1179)
+Source: [src/Plugin.php](../src/Plugin.php), [line 1165](../src/Plugin.php#L1165-L1171)
 
 ### `pronamic_pay_modules`
 
@@ -415,7 +415,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `[]` |  | 
 
-Source: [src/Admin/AdminPaymentPostType.php](../src/Admin/AdminPaymentPostType.php), [line 494](../src/Admin/AdminPaymentPostType.php#L494-L523)
+Source: [src/Admin/AdminPaymentPostType.php](../src/Admin/AdminPaymentPostType.php), [line 496](../src/Admin/AdminPaymentPostType.php#L496-L525)
 
 ### `pronamic_gateway_configuration_display_value`
 
@@ -458,7 +458,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `[]` |  | 
 
-Source: [src/Admin/AdminModule.php](../src/Admin/AdminModule.php), [line 735](../src/Admin/AdminModule.php#L735-L803)
+Source: [src/Admin/AdminModule.php](../src/Admin/AdminModule.php), [line 733](../src/Admin/AdminModule.php#L733-L801)
 
 ### `pronamic_pay_modules`
 
