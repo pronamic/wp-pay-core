@@ -7,7 +7,8 @@
 		"https://downloads.wordpress.org/plugin/plugin-check.zip"
 	],
 	"mappings": {
-		"wp-content/plugins/pronamic-pay-core": "./"
+		"wp-content/plugins/pronamic-pay-core-dev": "./",
+		"wp-content/plugins/pronamic-pay-core": "./build/pronamic-pay-core/"
 	},
 	"config": {
 		"PRONAMIC_PAY_DEBUG": true
