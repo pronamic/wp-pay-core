@@ -338,7 +338,7 @@ $payment_methods = $gateway->get_payment_methods(
 
 				foreach ( $customer_fields as $key => $field ) {
 					$field_name  = \sprintf( 'customer[%s]', $key );
-					$field_id    = \sanitize_key( $name );
+					$field_id    = \sanitize_key( $field_name );
 					$field_value = $field['value'];
 					$field_type  = $field['type'] ?? 'text';
 
