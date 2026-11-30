@@ -169,7 +169,9 @@ class AdminSubscriptionPostType {
 		}
 
 		// Start payment for next period action.
-		if ( \filter_input( \INPUT_GET, 'period_payment', \FILTER_VALIDATE_BOOLEAN ) && \check_admin_referer( 'pronamic_period_payment_' . $post_id ) ) {
+		if ( \filter_input( \INPUT_GET, 'period_payment', \FILTER_VALIDATE_BOOLEAN ) ) {
+			\check_admin_referer( 'pronamic_period_payment_' . $post_id );
+
 			try {
 				$sequence_number = \filter_input( INPUT_GET, 'sequence_number', \FILTER_VALIDATE_INT );
 

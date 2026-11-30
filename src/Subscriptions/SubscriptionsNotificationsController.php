@@ -98,7 +98,7 @@ class SubscriptionsNotificationsController {
 		);
 
 		$posts = \array_filter(
-			$query->posts,
+			$query->posts ?? [],
 			fn( $post ) => $post instanceof WP_Post
 		);
 

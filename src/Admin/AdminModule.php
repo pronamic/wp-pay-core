@@ -391,9 +391,7 @@ class AdminModule {
 			return;
 		}
 
-		if ( ! \check_admin_referer( 'test_pay_gateway', 'pronamic_pay_test_nonce' ) ) {
-			return;
-		}
+		\check_admin_referer( 'test_pay_gateway', 'pronamic_pay_test_nonce' );
 
 		// Amount.
 		$currency_code = 'EUR';
