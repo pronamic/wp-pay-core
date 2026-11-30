@@ -6,7 +6,7 @@ WordPress Pay Core is a WordPress payment processing library that makes payments
 
 ## Tech Stack
 
-- **PHP**: 8.0+ (Runtime requirement), 8.2+ (Development/platform requirement)
+- **PHP**: 8.3+
 - **WordPress**: 6.6+
 - **JavaScript/Node.js**: For build tools and frontend assets
 - **Testing**: PHPUnit with WordPress test suite (wp-phpunit)
@@ -45,7 +45,7 @@ WordPress Pay Core is a WordPress payment processing library that makes payments
 ### Code Quality
 
 - **ALWAYS** keep functions small and focused
-- **ALWAYS** use type hints and return types (PHP 8.2+)
+- **ALWAYS** use type hints and return types (PHP 8.3+)
 - **ALWAYS** validate and sanitize user input
 - **ALWAYS** escape output properly
 - **NEVER** use `serialize()` except in specific legacy contexts (see phpcs.xml.dist)

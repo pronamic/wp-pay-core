@@ -6,7 +6,7 @@
  *
  * Version: 4.35.0
  * Requires at least: 6.8
- * Requires PHP: 8.0
+ * Requires PHP: 8.3
  *
  * Author: Pronamic
  * Author URI: https://www.pronamic.eu/
