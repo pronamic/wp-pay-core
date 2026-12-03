@@ -635,14 +635,23 @@ class SubscriptionsModule {
 			]
 		);
 
+		/**
+		 * Filters the payment methods a new mandate can be added with for a subscription.
+		 *
+		 * @param PaymentMethod[] $payment_methods Payment methods.
+		 * @param Subscription    $subscription    Subscription.
+		 */
+		$payment_methods = \apply_filters( 'pronamic_pay_subscription_mandate_payment_methods', $payment_methods->get_array(), $subscription );
+
 		/*
 		 * Filter out payment methods with required fields,
-		 * as these are not supported for now.
+		 * as these are not supported for now. This is done after
+		 * the filter, so a filter can't add them back.
 		 *
 		 * @link https://github.com/pronamic/wp-pronamic-pay/issues/361
 		 */
 		$payment_methods = \array_filter(
-			$payment_methods->get_array(),
+			$payment_methods,
 			function ( PaymentMethod $payment_method ) {
 				$required_fields = \array_filter(
 					$payment_method->get_fields(),
@@ -652,14 +661,6 @@ class SubscriptionsModule {
 				return 0 === \count( $required_fields );
 			}
 		);
-
-		/**
-		 * Filters the payment methods a new mandate can be added with for a subscription.
-		 *
-		 * @param PaymentMethod[] $payment_methods Payment methods.
-		 * @param Subscription    $subscription    Subscription.
-		 */
-		$payment_methods = \apply_filters( 'pronamic_pay_subscription_mandate_payment_methods', $payment_methods, $subscription );
 
 		return $payment_methods;
 	}
