@@ -6,6 +6,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Added
+
+- Added the `pronamic_pay_subscription_mandate_payment_methods` filter for the payment methods that can be chosen on the subscription mandate page. A payment method that is not in this list is refused when the form is submitted.
+
 ## [4.36.0] - 2026-11-30
 
 ### Changed
