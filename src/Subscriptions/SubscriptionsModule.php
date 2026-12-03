@@ -12,6 +12,8 @@ namespace Pronamic\WordPress\Pay\Subscriptions;
 
 use Pronamic\WordPress\DateTime\DateTimeImmutable;
 use Pronamic\WordPress\Money\Money;
+use Pronamic\WordPress\Pay\Core\Gateway;
+use Pronamic\WordPress\Pay\Core\PaymentMethod;
 use Pronamic\WordPress\Pay\Core\PaymentMethods;
 use Pronamic\WordPress\Pay\Core\Util;
 use Pronamic\WordPress\Pay\Payments\Payment;
@@ -467,6 +469,8 @@ class SubscriptionsModule {
 			exit;
 		}
 
+		$payment_methods = $this->get_mandate_payment_methods( $subscription, $gateway );
+
 		$nonce = array_key_exists( 'pronamic_pay_nonce', $_POST ) ? \sanitize_text_field( \wp_unslash( $_POST['pronamic_pay_nonce'] ) ) : '';
 
 		if ( \wp_verify_nonce( $nonce, 'pronamic_pay_update_subscription_mandate' ) ) {
@@ -507,6 +511,17 @@ class SubscriptionsModule {
 					$payment_method = \sanitize_text_field( \wp_unslash( $_POST['pronamic_pay_subscription_payment_method'] ) );
 
 					if ( ! empty( $payment_method ) ) {
+						$payment_method_ids = \array_map(
+							fn( PaymentMethod $item ) => $item->get_id(),
+							$payment_methods
+						);
+
+						if ( ! \in_array( $payment_method, $payment_method_ids, true ) ) {
+							require __DIR__ . '/../../views/subscription-mandate-failed.php';
+
+							exit;
+						}
+
 						$payment->set_payment_method( $payment_method );
 					}
 				}
@@ -603,6 +618,51 @@ class SubscriptionsModule {
 		require __DIR__ . '/../../views/subscription-mandate.php';
 
 		exit;
+	}
+
+	/**
+	 * Get the payment methods a new mandate can be added with for a subscription.
+	 *
+	 * @param Subscription $subscription Subscription.
+	 * @param Gateway      $gateway      Gateway.
+	 * @return PaymentMethod[]
+	 */
+	private function get_mandate_payment_methods( Subscription $subscription, Gateway $gateway ) {
+		$payment_methods = $gateway->get_payment_methods(
+			[
+				'status'   => [ '', 'active' ],
+				'supports' => 'recurring',
+			]
+		);
+
+		/**
+		 * Filters the payment methods a new mandate can be added with for a subscription.
+		 *
+		 * @param PaymentMethod[] $payment_methods Payment methods.
+		 * @param Subscription    $subscription    Subscription.
+		 */
+		$payment_methods = \apply_filters( 'pronamic_pay_subscription_mandate_payment_methods', $payment_methods->get_array(), $subscription );
+
+		/*
+		 * Filter out payment methods with required fields,
+		 * as these are not supported for now. This is done after
+		 * the filter, so a filter can't add them back.
+		 *
+		 * @link https://github.com/pronamic/wp-pronamic-pay/issues/361
+		 */
+		$payment_methods = \array_filter(
+			$payment_methods,
+			function ( PaymentMethod $payment_method ) {
+				$required_fields = \array_filter(
+					$payment_method->get_fields(),
+					fn( $field ) => $field->is_required()
+				);
+
+				return 0 === \count( $required_fields );
+			}
+		);
+
+		return $payment_methods;
 	}
 
 	/**
