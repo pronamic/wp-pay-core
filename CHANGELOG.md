@@ -6,9 +6,15 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.37.0] - 2026-12-03
+
 ### Added
 
-- Added the `pronamic_pay_subscription_mandate_payment_methods` filter for the payment methods that can be chosen on the subscription mandate page. A payment method that is not in this list is refused when the form is submitted.
+- Added the `pronamic_pay_subscription_mandate_payment_methods` filter for the payment methods that can be chosen on the subscription mandate page. A payment method that is not in this list is refused when the form is submitted. ([#274](https://github.com/pronamic/wp-pay-core/pull/274))
+
+Full set of changes: [`4.36.0...4.37.0`][4.37.0]
+
+[4.37.0]: https://github.com/pronamic/wp-pay-core/compare/v4.36.0...v4.37.0
 
 ## [4.36.0] - 2026-11-30
 
@@ -1405,7 +1411,7 @@ Full set of changes: [`4.5.0...4.6.0`][4.6.0]
 ## 1.0.0
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.36.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.37.0...HEAD
 [4.5.0]: https://github.com/pronamic/wp-pay-core/compare/4.4.1...4.5.0
 [4.4.1]: https://github.com/pronamic/wp-pay-core/compare/4.4.0...4.4.1
 [4.4.0]: https://github.com/pronamic/wp-pay-core/compare/4.3.1...4.4.0
