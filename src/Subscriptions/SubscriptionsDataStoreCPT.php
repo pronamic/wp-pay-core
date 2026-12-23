@@ -42,12 +42,24 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 	private $status_map;
 
 	/**
+	 * Stored statuses.
+	 *
+	 * The status of each subscription object as last read from or written to the
+	 * database, used to detect if the status was changed in this request.
+	 *
+	 * @var \WeakMap<Subscription, string|null>
+	 */
+	private $stored_statuses;
+
+	/**
 	 * Construct subscriptions data store CPT object.
 	 */
 	public function __construct() {
 		$this->meta_key_prefix = '_pronamic_subscription_';
 
 		$this->subscriptions = [];
+
+		$this->stored_statuses = new \WeakMap();
 
 		$this->status_map = [
 			SubscriptionStatus::CANCELLED => 'subscr_cancelled',
@@ -246,6 +258,8 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 			return false;
 		}
 
+		$this->refresh_unchanged_status( $subscription );
+
 		$result = \wp_update_post(
 			$this->get_post_data(
 				$subscription,
@@ -270,6 +284,43 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 		$this->subscriptions[ $result ] = $subscription;
 
 		return true;
+	}
+
+	/**
+	 * Refresh the status from the database if it was not changed in this request.
+	 *
+	 * A concurrent request, for example a webhook, may have updated the status after
+	 * this subscription was read. This prevents overwriting that newer status.
+	 *
+	 * @link https://github.com/pronamic/wp-pay-core/issues/257
+	 * @param Subscription $subscription Subscription.
+	 * @return void
+	 */
+	private function refresh_unchanged_status( Subscription $subscription ) {
+		$id = $subscription->get_id();
+
+		if ( empty( $id ) ) {
+			return;
+		}
+
+		$stored_status = $this->stored_statuses[ $subscription ] ?? null;
+
+		if ( null === $stored_status || $stored_status !== $subscription->get_status() ) {
+			return;
+		}
+
+		// Clean post cache to read the current status from the database.
+		\clean_post_cache( $id );
+
+		$current_status = $this->get_meta_string( $id, 'status' );
+
+		if ( null === $current_status || $current_status === $stored_status ) {
+			return;
+		}
+
+		$subscription->set_status( $current_status );
+
+		$this->stored_statuses[ $subscription ] = $current_status;
 	}
 
 	/**
@@ -417,6 +468,8 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 		$subscription->transaction_id = $this->get_meta_string( $id, 'transaction_id' );
 		$subscription->status         = $this->get_meta_string( $id, 'status' );
 
+		$this->stored_statuses[ $subscription ] = $subscription->status;
+
 		// Payment method.
 		$payment_method = $subscription->get_payment_method();
 
@@ -535,9 +588,14 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 			return;
 		}
 
+		// Clean post cache to prevent duplicate status updates.
+		\clean_post_cache( $id );
+
 		$previous_status = $this->get_meta( $id, 'status' );
 
 		$this->update_meta( $id, 'status', $subscription->status );
+
+		$this->stored_statuses[ $subscription ] = $subscription->status;
 
 		if ( $previous_status !== $subscription->status ) {
 			if ( empty( $previous_status ) ) {
