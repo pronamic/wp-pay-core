@@ -346,7 +346,7 @@ class AdminGatewayPostType {
 	 *
 	 * @link https://github.com/WordPress/WordPress/blob/5.1/wp-includes/post.php#L3928-L3951
 	 *
-	 * @param int $post_id The ID of the post being saved.
+	 * @param positive-int $post_id The ID of the post being saved.
 	 * @return void
 	 */
 	public function save_post( $post_id ) {
