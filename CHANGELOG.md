@@ -6,6 +6,16 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Changed
+
+- Updated the bundled card images to `pronamic/wp-pay-logos` `2.3.4`, with the new Triodos Bank logo. The Triodos Bank card background is now less than 1 kB instead of 2.2 MB.
+- The text on the Triodos Bank card on the subscription mandate page is now white instead of black, to match the new dark background.
+
+### Composer
+
+- Changed `pronamic/wp-pay-logos` from `^2.3` to `^2.3.4`.
+	Release notes: https://github.com/pronamic/wp-pay-logos/releases/tag/v2.3.4
+
 ## [4.37.0] - 2026-12-03
 
 ### Added
