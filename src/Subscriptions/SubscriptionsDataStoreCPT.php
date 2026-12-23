@@ -496,7 +496,7 @@ class SubscriptionsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 	private function update_post_meta( $subscription ) {
 		$id = $subscription->get_id();
 
-		if ( empty( $id ) ) {
+		if ( null === $id || $id < 1 ) {
 			return;
 		}
 
