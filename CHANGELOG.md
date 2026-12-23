@@ -6,15 +6,25 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+## [4.37.1] - 2026-12-23
+
 ### Changed
 
-- Updated the bundled card images to `pronamic/wp-pay-logos` `2.3.4`, with the new Triodos Bank logo. The Triodos Bank card background is now less than 1 kB instead of 2.2 MB.
-- The text on the Triodos Bank card on the subscription mandate page is now white instead of black, to match the new dark background.
+- Updated the bundled card images to `pronamic/wp-pay-logos` `2.3.4`, with the new Triodos Bank logo. The Triodos Bank card background is now less than 1 kB instead of 2.2 MB. ([#276](https://github.com/pronamic/wp-pay-core/pull/276))
+- The text on the Triodos Bank card on the subscription mandate page is now white instead of black, to match the new dark background. ([#276](https://github.com/pronamic/wp-pay-core/pull/276))
+
+### Fixed
+
+- Fixed PHPStan errors with the WordPress 7.2 stubs, including a fallback to an empty array where `get_post_meta()` can return `false`. ([#277](https://github.com/pronamic/wp-pay-core/pull/277))
 
 ### Composer
 
 - Changed `pronamic/wp-pay-logos` from `^2.3` to `^2.3.4`.
 	Release notes: https://github.com/pronamic/wp-pay-logos/releases/tag/v2.3.4
+
+Full set of changes: [`4.37.0...4.37.1`][4.37.1]
+
+[4.37.1]: https://github.com/pronamic/wp-pay-core/compare/v4.37.0...v4.37.1
 
 ## [4.37.0] - 2026-12-03
 
@@ -1421,7 +1431,7 @@ Full set of changes: [`4.5.0...4.6.0`][4.6.0]
 ## 1.0.0
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.37.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pay-core/compare/v4.37.1...HEAD
 [4.5.0]: https://github.com/pronamic/wp-pay-core/compare/4.4.1...4.5.0
 [4.4.1]: https://github.com/pronamic/wp-pay-core/compare/4.4.0...4.4.1
 [4.4.0]: https://github.com/pronamic/wp-pay-core/compare/4.3.1...4.4.0
