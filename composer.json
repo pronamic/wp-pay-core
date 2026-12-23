@@ -75,7 +75,7 @@
 		"pronamic/wp-http": "^1.2",
 		"pronamic/wp-money": "^2.5",
 		"pronamic/wp-number": "^1.4",
-		"pronamic/wp-pay-logos": "^2.3",
+		"pronamic/wp-pay-logos": "^2.3.4",
 		"viison/address-splitter": "^0.3.4",
 		"woocommerce/action-scheduler": "^3.9 || ^4.0"
 	},

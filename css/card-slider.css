@@ -217,9 +217,6 @@
 .pp-card.brand-triodos-bank .pp-card__background {
   background-image: url("../images/dist/cards/triodos-bank/card-triodos-bank-background-480x270.svg");
 }
-.pp-card.brand-triodos-bank .pp-card__content {
-  color: #000;
-}
 .pp-card.brand-van-lanschot .pp-card__background {
   background-image: url("../images/dist/cards/van-lanschot/card-van-lanschot-background-480x270.svg");
 }
