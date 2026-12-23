@@ -505,6 +505,10 @@ class PaymentsDataStoreCPT extends LegacyPaymentsDataStoreCPT {
 
 		$subscriptions_ids = \get_post_meta( $id, $meta_key, false );
 
+		if ( ! \is_array( $subscriptions_ids ) ) {
+			$subscriptions_ids = [];
+		}
+
 		foreach ( $payment->get_subscriptions() as $subscription ) {
 			$subscription_id = $subscription->get_id();
 
