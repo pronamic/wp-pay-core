@@ -6,6 +6,10 @@ This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a C
 
 ## [Unreleased][unreleased]
 
+### Fixed
+
+- Fixed the subscription status being reverted, for example from `Active` to `Open`, when a concurrent request saves a stale subscription. ([#257](https://github.com/pronamic/wp-pay-core/issues/257))
+
 ## [4.37.1] - 2026-12-23
 
 ### Changed
